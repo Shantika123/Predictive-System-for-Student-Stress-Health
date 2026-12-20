@@ -1,0 +1,15 @@
+# User databases (contain personal data) - never commit these
+*.db
+
+# Webcam captures
+uploads/
+
+# Unzipped test images
+data/testing_dataset/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env

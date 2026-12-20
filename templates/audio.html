@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stress Detection</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f9f975;
+            color: #333;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        #app {
+            text-align: center;
+            background: #fff;
+            padding: 60px; /* Increased padding */
+            border-radius: 12px;
+            box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+            max-width: 700px; /* Increased maximum width */
+            width: 95%; /* Makes it responsive */
+            background-image: url('/static/images/mike.jpg'); /* Replace with your image path */
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            color: #fff; /* Adjust text color for better contrast */
+        }
+
+        #app h1 {
+            font-size: 2.5rem;
+            color: #fff;
+            margin-bottom: 25px;
+        }
+
+        #record-btn, #next-btn {
+            background-color: rgba(76, 175, 80, 0.9); /* Slightly transparent background */
+            color: #fff;
+            border: none;
+            padding: 15px 25px; /* Increased button padding */
+            font-size: 1.2rem; /* Slightly larger font size */
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin-top: 15px;
+        }
+
+        #record-btn:hover, #next-btn:hover {
+            background-color: rgba(69, 160, 73, 0.9);
+        }
+
+        #record-btn:active, #next-btn:active {
+            background-color: rgba(62, 142, 65, 0.9);
+        }
+
+        #status {
+            margin-top: 15px;
+            font-size: 1.1rem; /* Slightly larger text */
+            color: #fff;
+        }
+
+        #result {
+            margin-top: 20px;
+            background-color: rgba(255, 255, 255, 0.8); /* Slightly transparent background for the result box */
+            padding: 15px 20px; /* Increased padding */
+            border-radius: 6px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            color: #333; /* Text color for contrast */
+        }
+
+        #result p {
+            margin: 5px 0;
+            font-size: 1.1rem; /* Increased font size */
+        }
+
+        @media (max-width: 480px) {
+            #app {
+                padding: 40px; /* Adjust padding for small screens */
+            }
+
+            #app h1 {
+                font-size: 1.7rem;
+            }
+
+            #record-btn, #next-btn {
+                padding: 12px 20px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Audio Analysis</h1> <!-- Title outside container -->
+    <div id="app">
+        <button id="record-btn">Start Recording</button>
+        <p id="status">Press the button to record your voice.</p>
+        <div id="result"></div>
+        <button id="next-btn" style="display: none;" onclick="goToResultPage()">Go to Result</button>
+    </div>
+    <script>
+        const recordButton = document.getElementById("record-btn");
+        const status = document.getElementById("status");
+        const resultDiv = document.getElementById("result");
+        const nextButton = document.getElementById("next-btn");
+        
+        recordButton.addEventListener("click", () => {
+            const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+            recognition.lang = "en-US";
+            recognition.start();
+            status.textContent = "Recording... Please speak now.";
+        
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                status.textContent = "Analyzing...";
+                fetch("/analyze", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ text: transcript })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    resultDiv.innerHTML = `
+                        <p>Recorded Sentence: "${transcript}"</p>
+                        <p>Stress Level: ${data.stress_level}</p>
+                    `;
+                    status.textContent = "Analysis complete!";
+                    nextButton.style.display = "block";
+                })
+                .catch(error => {
+                    status.textContent = "Error during analysis. Please try again.";
+                    console.error(error);
+                });
+            };
+        
+            recognition.onerror = (event) => {
+                status.textContent = "Error: " + event.error;
+            };
+        });
+
+        function goToResultPage() {
+            window.location.href = "/result";
+        }
+    </script>
+</body>
+</html>

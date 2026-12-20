@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Stress Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Display flash message if any -->
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <div class="flash-message">
+                <p>{{ messages[0] }}</p>
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <h1>Student Stress Prediction Questionnaire</h1>
+    <form action="/predict" method="POST">
+        <label for="Exam Concern">How often do you feel concerned about upcoming exam schedules?</label>
+        <select name="Exam Concern" required>
+            <option value="" disabled selected>Select an option</option>
+            <option>Not at all</option>
+            <option>Always</option>
+            <option>Rarely</option>
+            <option>Sometimes</option>
+            <option>Often</option>
+        </select>
+
+        <label for="Daily Study Time">How much time do you spend studying each day?</label>
+        <select name="Daily Study Time" required>
+            <option value="" disabled selected>Select an option</option>
+            <option>1-2 hours</option>
+            <option>2-4 hours</option>
+            <option>More than 4 hours</option>
+            <option>Less than 1 hour</option>
+        </select>
+
+        <label for="Assignment Rush">How frequently do you find yourself rushing to meet assignment deadlines?</label>
+        <select name="Assignment Rush" required>
+            <option value="" disabled selected>Select an option</option>
+            <option>Never</option>
+            <option>Sometimes</option>
+            <option>Often</option>
+            <option>Always</option>
+            <option>Rarely</option>
+        </select>
+
+        <label for="Social Media Distraction">How much time do you spend on social media or other enjoyable activities when you plan to study?</label>
+        <select name="Social Media Distraction" required>
+            <option value="" disabled selected>Select an option</option>
+            <option>Less than 1 hour</option>
+            <option>1-2 hours</option>
+            <option>2-4 hours</option>
+            <option>More than 4 hours</option>
+        </select>
+
+        <label for="Social Isolation">How often do you feel isolated or disconnected from your social circle due to academic/social commitments?</label>
+        <select name="Social Isolation" required>
+            <option value="" disabled selected>Select an option</option>
+            <option>Never</option>
+            <option>Rarely</option>
+            <option>Sometimes</option>
+            <option>Always</option>
+            <option>Often</option>
+        </select>
+
+        <label for="Balance Difficulty">Do you find it difficult to maintain a healthy balance between study and personal life?</label>
+        <select name="Balance Difficulty" required>
+            <option value="" disabled selected>Select an option</option>
+            <option>Never</option>
+            <option>Rarely</option>
+            <option>Sometimes</option>
+            <option>Often</option>
+            <option>Always</option>
+        </select>
+
+        <label for="Sleep Impact">How much do irregular sleep patterns impact your ability to focus on academic tasks?</label>
+        <select name="Sleep Impact" required>
+            <option value="" disabled selected>Select an option</option>
+            <option>Not at all</option>
+            <option>Slightly</option>
+            <option>Moderately</option>
+            <option>Significantly</option>
+            <option>Extremely</option>
+        </select>
+
+        <label for="Social Overwhelm">How often do you feel overwhelmed by social commitments (e.g., meeting friends, attending events)?</label>
+        <select name="Social Overwhelm" required>
+            <option value="" disabled selected>Select an option</option>
+            <option>Often</option>
+            <option>Never</option>
+            <option>Rarely</option>
+            <option>Sometimes</option>
+            <option>Always</option>
+        </select>
+
+        <label for="Weekly Social Time">How many hours do you spend on social activities weekly?</label>
+        <select name="Weekly Social Time" required>
+            <option value="" disabled selected>Select an option</option>
+            <option>More than 5 hours</option>
+            <option>Less than 1 hour</option>
+            <option>1-3 hours</option>
+            <option>3-5 hours</option>
+        </select>
+
+        <label for="Emotional Drain from Relationships">How frequently do you feel emotionally drained from managing personal relationships?</label>
+        <select name="Emotional Drain from Relationships" required>
+            <option value="" disabled selected>Select an option</option>
+            <option>Often</option>
+            <option>Never</option>
+            <option>Rarely</option>
+            <option>Sometimes</option>
+            <option>Always</option>
+        </select>
+
+        <label for="Conflict Impact on Well-being">How much do conflicts impact your well-being?</label>
+        <select name="Conflict Impact on Well-being" required>
+            <option value="" disabled selected>Select an option</option>
+            <option>Not at all</option>
+            <option>Slightly</option>
+            <option>Moderately</option>
+            <option>Significantly</option>
+            <option>Extremely</option>
+        </select>
+
+        <button type="submit">Predict Stress Level</button>
+    </form>
+
+    <!-- Display the prediction if it exists -->
+    {% if prediction %}
+        <h2>Predicted Stress Level: {{ prediction }}</h2>
+    {% endif %}
+
+    
+
+</div>
+</body>
+</html>

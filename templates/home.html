@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Stress Prediction Test</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        /* Inline CSS for adding a background image to the top */
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #91b6ea;
+        }
+
+        .container {
+            text-align: center;
+            padding: 20px;
+            background-color: rgba(240, 240, 240, 0.8); /* Slightly transparent background for readability */
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            max-width: 600px;
+            width: 100%;
+        }
+
+        .header-image {
+            width: 100%;
+            max-height: 300px; /* Adjust height as needed */
+            object-fit: cover;
+            border-radius: 10px 10px 0 0;
+        }
+
+        .start-button {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 16px;
+            margin-top: 20px;
+        }
+
+        .start-button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Image at the top of the container -->
+        <img src="{{ url_for('static', filename='images/image.jpg') }}" alt="Header Image" class="header-image">
+        
+        <h1>Welcome to the Stress Prediction Test</h1>
+        <p>Find out your stress levels based on a few questions.</p>
+        <a href="/start" class="start-button">Start the Test</a>
+    </div>
+</body>
+</html>

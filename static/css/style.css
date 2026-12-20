@@ -1,0 +1,44 @@
+form {
+    max-width: 600px; /* Increase the form width */
+    margin: 0 auto;
+    background-color: #fff;
+    padding: 30px; /* Add more padding to the form */
+    border-radius: 10px;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.2);
+}
+
+label {
+    display: block;
+    margin-bottom: 10px; /* Add more space between label and select */
+    font-weight: bold;
+}
+
+select, input[type="text"], textarea {
+    width: 100%;
+    padding: 12px; /* Add more padding for a bigger input box */
+    margin-bottom: 20px; /* Increase spacing between input boxes */
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box; /* Ensures padding doesn’t exceed width */
+}
+
+button {
+    width: 100%; /* Make button width consistent with inputs */
+    background-color: #4CAF50;
+    color: white;
+    padding: 12px; /* Increase padding for a bigger button */
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px; /* Increase button font size */
+}
+
+button:hover {
+    background-color: #3e8e41;
+}
+
+h1, h2 {
+    text-align: center;
+    color: #333;
+    margin-top: 20px;
+}

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stress Analysis Result</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        #result-app {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            padding: 40px;
+            max-width: 800px;
+            width: 100%;
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .result-section {
+            margin: 20px 0;
+            text-align: left;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+        .result-section strong {
+            color: #555;
+        }
+        .emotion-section {
+            margin: 30px 0;
+        }
+        .image-thumbnails {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 10px;
+        }
+        .image-thumbnails img {
+            max-width: 120px;
+            border-radius: 6px;
+            border: 2px solid #ddd;
+        }
+        .overall-result {
+            font-size: 1.6rem;
+            margin: 30px 0;
+            padding: 15px;
+            color: white;
+            text-align: center;
+            border-radius: 6px;
+        }
+        .stress-free {
+            background-color: #4caf50;
+        }
+        .stressful {
+            background-color: #f44336;
+        }
+    </style>
+</head>
+<body>
+    <div id="result-app">
+        <h1>Stress Analysis Result</h1>
+        <div class="result-section">
+            <p><strong>Questionnaire Result:</strong> {{ questionnaire_result }}</p>
+            <p><strong>Audio Analysis Result:</strong> {{ audio_result }}</p>
+        </div>
+        <div class="emotion-section">
+            <p><strong>Image-based Stress Status:</strong> {{ image_result }}</p>
+            <div class="image-thumbnails">
+                {% for image_path in image_paths %}
+                <img src="{{ url_for('static', filename=image_path) }}" alt="Captured Frame">
+                {% endfor %}
+            </div>
+        </div>
+        <div class="overall-result {{ 'stressful' if overall_result == 'Stressful' else 'stress-free' }}">
+            Overall Stress Level: {{ overall_result }}
+        </div>
+    </div>
+</body>
+</html>

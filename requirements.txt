@@ -1,0 +1,12 @@
+flask
+numpy
+pandas
+scikit-learn
+joblib
+nltk
+openpyxl
+opencv-python
+tensorflow
+# Only needed for the standalone microphone script (audio_analysis.py):
+SpeechRecognition
+PyAudio

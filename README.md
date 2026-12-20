@@ -1,4 +1,4 @@
-# Predective System for Student Stress Health Using Machine Learning
+# Predictive System for Student Stress Health Using Machine Learning
 
 This project provides a comprehensive solution for detecting stress levels in students using audio input, image analysis, and questionnaire responses. The system leverages machine learning, natural language processing (NLP), and deep learning techniques to classify stress levels as either "Stressful" or "Stress Free" based on multiple input modalities.
 
